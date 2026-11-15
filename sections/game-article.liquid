@@ -51,7 +51,7 @@
     color: var(--navy);
     font-family: "Nunito", "Trebuchet MS", "Avenir Next", "Segoe UI", sans-serif;
     line-height: 1.55;
-    padding: 52px 0 60px;
+    padding-bottom: 60px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -66,7 +66,13 @@
     text-wrap: balance; margin: 0;
   }
 
-  #shopify-section-{{ section.id }} .cna-cover {
+  #shopify-section-{{ section.id }} .cna-kicker {
+    font-family: var(--mono); font-size: 12px; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--red);
+  }
+  #shopify-section-{{ section.id }} .cna-kicker a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  #shopify-section-{{ section.id }} .cna-btn {
     display: inline-flex; align-items: center; height: 44px; padding: 0 20px;
     border: 2px solid var(--navy); border-radius: 6px; background: transparent;
     color: var(--navy); font-weight: 800; font-size: 13px; text-transform: uppercase;
@@ -76,6 +82,18 @@
   #shopify-section-{{ section.id }} .cna-btn:hover { background: var(--navy); color: var(--paper); }
   #shopify-section-{{ section.id }} .cna-btn-solid { background: var(--red); border-color: var(--red); color: #FFFFFF; }
   #shopify-section-{{ section.id }} .cna-btn-solid:hover { background: #B93A33; border-color: #B93A33; }
+
+  #shopify-section-{{ section.id }} .cna-head {
+    text-align: center; padding: 52px 0 34px;
+    margin-bottom: 36px;
+  }
+  #shopify-section-{{ section.id }} .cna-title {
+    font-size: clamp(34px, 5vw, 60px); line-height: .95; margin: 14px 0 12px;
+  }
+  #shopify-section-{{ section.id }} .cna-meta {
+    font-family: var(--mono); font-size: 12px; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--dim);
+  }
 
   #shopify-section-{{ section.id }} .cna-cover {
     width: 100%; height: auto; border: 2px solid var(--navy);
@@ -167,6 +185,7 @@
   #shopify-section-{{ section.id }} .cna-rte figcaption { color: var(--dim); font-size: 13px; text-align: center; }
 
   /* post is full-width; text elements get the readable column, divs (galleries) go wide */
+  #shopify-section-{{ section.id }} .cna-head,
   #shopify-section-{{ section.id }} .cna-cover,
   #shopify-section-{{ section.id }} .cna-tags,
   #shopify-section-{{ section.id }} .cna-foot,
@@ -255,6 +274,15 @@
 
 <div class="cna">
   <article class="cna-wrap">
+    <header class="cna-head">
+      <p class="cna-kicker"><a href="{{ blog.url }}">{{ blog.title }}</a></p>
+      <h1 class="cna-title">{{ article.title }}</h1>
+      <p class="cna-meta">
+        <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: "%B %-d, %Y" }}</time>
+        {%- if article.comments_count > 0 %} · {{ article.comments_count }} comment{% if article.comments_count != 1 %}s{% endif %}{% endif -%}
+      </p>
+    </header>
+
     {% if article.image %}
       <img class="cna-cover"
         src="{{ article.image | image_url: width: 1200 }}"
