@@ -1,16 +1,29 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "p1xel-landing",
       "settings": {
+        "product": "",
         "version": "5.3",
         "headline": "Pixel art for the Game Boy",
         "tagline": "Tiles · sprites · fonts · screens",
+        "intro": "P1Xel Editor is a focused desktop editor for Game Boy and Game Boy Color graphics. Draw tiles, build screens, design title art and export it straight to your game, all with the hardware's real limits in view.",
         "buy_url": "https://cyfrowynomada.com/products/p1xel-editor",
-        "demo_url": "https://cyfrowynomada.com/pages/p1xel-editor-web",
-        "shareware_url": "https://cyfrowynomada.com/pages/p1xel-editor-shareware"
+        "demo_url": "https://p1xel.p1x.in",
+        "shareware_url": "https://cyfrowynomada.com/products/p1xel-editor"
       }
     }
   },
-  "order": ["main"]
+  "order": [
+    "main"
+  ]
 }
