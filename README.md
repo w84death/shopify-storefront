@@ -41,3 +41,22 @@ but the copy itself lives in the metafields, not the theme.
 
 KORO paste-ready content: `docs/koro-metafields.html` (open in a browser, copy each
 dashed block into the matching metafield).
+
+## P1Xel Editor page (generated)
+
+`sections/p1xel-landing.liquid`, `assets/p1xel-*` and
+`templates/{product,page}.p1xel-editor.json` come from the p1xel-editor repo
+(`shopify/`). Do not edit them here: edit `shopify/src/page.html` there, run
+`python shopify/build.py`, then copy the files over:
+
+```
+cp ../p1xel-editor/shopify/assets/p1xel-* assets/
+cp ../p1xel-editor/shopify/sections/p1xel-landing.liquid sections/
+cp ../p1xel-editor/shopify/templates/*.p1xel-editor.json templates/
+```
+
+The product `/products/p1xel-editor` uses template `p1xel-editor` (the
+landing). The previous stock product layout is kept as
+`product.p1xel-editor-classic.json`; switch the product's theme template to
+it in admin to roll back. Font licences (OFL) are in `docs/p1xel-fonts/`.
+Section settings (version, demo / shareware links) live in the template JSON.

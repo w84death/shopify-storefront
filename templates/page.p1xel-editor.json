@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "p1xel-landing",
+      "settings": {
+        "version": "5.3",
+        "headline": "Pixel art for the Game Boy",
+        "tagline": "Tiles · sprites · fonts · screens",
+        "buy_url": "https://cyfrowynomada.com/products/p1xel-editor",
+        "demo_url": "https://cyfrowynomada.com/pages/p1xel-editor-web",
+        "shareware_url": "https://cyfrowynomada.com/pages/p1xel-editor-shareware"
+      }
+    }
+  },
+  "order": ["main"]
+}
