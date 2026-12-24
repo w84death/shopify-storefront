@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "logo_dx": {
+      "type": "logo-dx",
+      "settings": {
+        "product": "",
+        "heading": "LOGO DX",
+        "tagline": "Kids' first programming language for Game Boy (Color).",
+        "description": "Pick commands with the D-pad, build a program of up to 64 lines, and watch a turtle draw on a 128 × 112 pixel canvas.",
+        "buy_button": "Add to cart"
+      }
+    }
+  },
+  "order": ["logo_dx"]
+}
