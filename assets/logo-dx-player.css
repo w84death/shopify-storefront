@@ -1,0 +1,107 @@
+.logo-dx-emulator-player[data-logo-dx-player] {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 160 / 144;
+  overflow: hidden;
+  background: #031921;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.logo-dx-emulator-player #game {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+}
+.logo-dx-emulator-player #game:focus-visible {
+  outline: 3px solid var(--ld-cyan);
+  outline-offset: -3px;
+}
+.logo-dx-emulator-player #game canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.logo-dx-emulator-player #controller {
+  display: none;
+  position: absolute;
+  inset: auto 0 0;
+  height: 210px;
+  width: 100%;
+  touch-action: none;
+  opacity: .8;
+}
+.logo-dx-emulator-player #controller_dpad {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  width: 184px;
+  height: 184px;
+}
+.logo-dx-emulator-player #controller_dpad::before {
+  content: "";
+  position: absolute;
+  left: 68px;
+  top: 68px;
+  width: 48px;
+  height: 48px;
+  background: #555;
+}
+.logo-dx-emulator-player #controller_left,
+.logo-dx-emulator-player #controller_right,
+.logo-dx-emulator-player #controller_up,
+.logo-dx-emulator-player #controller_down {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  background: #666;
+}
+.logo-dx-emulator-player #controller_left { left: 20px; top: 68px; }
+.logo-dx-emulator-player #controller_right { left: 116px; top: 68px; }
+.logo-dx-emulator-player #controller_up { left: 68px; top: 20px; }
+.logo-dx-emulator-player #controller_down { left: 68px; top: 116px; }
+.logo-dx-emulator-player .roundBtn {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #870a4c;
+  color: #fff;
+  font-size: 32px;
+  font-weight: 700;
+}
+.logo-dx-emulator-player #controller_a { right: 20px; bottom: 110px; }
+.logo-dx-emulator-player #controller_b { right: 100px; bottom: 80px; }
+.logo-dx-emulator-player .capsuleBtn {
+  position: absolute;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 32px;
+  border-radius: 20px;
+  background: #555;
+  color: #fff;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+.logo-dx-emulator-player #controller_start { right: 15px; }
+.logo-dx-emulator-player #controller_select { right: 100px; }
+.logo-dx-emulator-player .btnPressed { opacity: .5; }
+@media (max-width: 500px) {
+  .logo-dx-emulator-player #controller { height: 180px; }
+  .logo-dx-emulator-player #controller_dpad { transform: scale(.8); transform-origin: bottom left; }
+  .logo-dx-emulator-player #controller_a { right: 10px; bottom: 90px; }
+  .logo-dx-emulator-player #controller_b { right: 80px; bottom: 65px; }
+  .logo-dx-emulator-player #controller_start { right: 10px; }
+  .logo-dx-emulator-player #controller_select { right: 80px; }
+}
