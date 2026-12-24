@@ -1,17 +1,9 @@
 {%- liquid
   assign logo_product = section.settings.product | default: product
   assign logo_variant = logo_product.selected_or_first_available_variant
-  assign logo_player_url = 'logo-dx-emulator.html' | asset_url
   assign logo_emulator_url = ''
   if logo_product.metafields.custom.iframe_game_url != blank
     assign logo_emulator_url = logo_product.metafields.custom.iframe_game_url.value | default: logo_product.metafields.custom.iframe_game_url
-    assign logo_emulator_url_downcase = logo_emulator_url | downcase
-    if logo_emulator_url_downcase contains '.gbc' or logo_emulator_url_downcase contains '.gb'
-      assign logo_rom_param = logo_emulator_url | url_encode
-      assign logo_player_url = 'logo-dx-emulator.html' | asset_url | append: '?rom=' | append: logo_rom_param
-    else
-      assign logo_player_url = logo_emulator_url
-    endif
   endif
 -%}
 
@@ -32,9 +24,15 @@
         <p class="logo-dx-tagline">{{ section.settings.tagline }}</p>
         <p class="logo-dx-description">{{ section.settings.description }}</p>
         <div class="logo-dx-actions">
-          <a class="logo-dx-button logo-dx-button--primary" href="#logo-dx-emulator-{{ section.id }}">
-            Play in browser <span aria-hidden="true">▶</span>
-          </a>
+          {% if logo_emulator_url != blank %}
+            <a class="logo-dx-button logo-dx-button--primary" href="#logo-dx-emulator-{{ section.id }}">
+              Play in browser <span aria-hidden="true">▶</span>
+            </a>
+          {% else %}
+            <a class="logo-dx-button logo-dx-button--primary" href="#logo-dx-trailer-{{ section.id }}">
+              Watch the trailer <span aria-hidden="true">▶</span>
+            </a>
+          {% endif %}
           <a class="logo-dx-button logo-dx-button--secondary" href="#logo-dx-buy-{{ section.id }}">Get LOGO DX</a>
         </div>
         {% if logo_product %}
@@ -146,17 +144,19 @@ END</code></pre>
       </div>
     </section>
 
-    <section class="logo-dx-section logo-dx-emulator" id="logo-dx-emulator-{{ section.id }}">
-      <div class="logo-dx-section-heading">
-        <p class="logo-dx-kicker">03 / PLAY IN YOUR BROWSER</p>
-        <h2>Your turtle is<br><span>ready to draw.</span></h2>
-        <p>Press Start to open the editor. Use the D-pad to choose commands, A to edit, and Start to run.</p>
-      </div>
-      <div class="logo-dx-emulator-player">
-        {% render 'game-player', url: logo_player_url, platform: 'gb', brand: 'LOGO DX', title: 'Play LOGO DX in your browser' %}
-        <a class="logo-dx-emulator-open" href="{{ logo_player_url | escape }}" target="_blank" rel="noopener">Open emulator in a new tab ↗</a>
-      </div>
-    </section>
+    {% if logo_emulator_url != blank %}
+      <section class="logo-dx-section logo-dx-emulator" id="logo-dx-emulator-{{ section.id }}">
+        <div class="logo-dx-section-heading">
+          <p class="logo-dx-kicker">03 / PLAY IN YOUR BROWSER</p>
+          <h2>Your turtle is<br><span>ready to draw.</span></h2>
+          <p>Press Start to open the editor. Use the D-pad to choose commands, A to edit, and Start to run.</p>
+        </div>
+        <div class="logo-dx-emulator-player">
+          {% render 'game-player', url: logo_emulator_url, platform: 'gb', brand: 'LOGO DX', title: 'Play LOGO DX in your browser' %}
+          <a class="logo-dx-emulator-open" href="{{ logo_emulator_url | escape }}" target="_blank" rel="noopener">Open emulator in a new tab ↗</a>
+        </div>
+      </section>
+    {% endif %}
 
     <section class="logo-dx-section logo-dx-trailer" id="logo-dx-trailer-{{ section.id }}">
       <div class="logo-dx-section-heading">
