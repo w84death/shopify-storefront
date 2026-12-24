@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Play LOGO DX, a pocket turtle graphics editor for Game Boy and Game Boy Color.">
+  <title>LOGO DX — Game Boy emulator</title>
+  <link rel="stylesheet" href="{{ 'logo-dx-emulator.css' | asset_url }}">
+</head>
+<body>
+  <div id="game">
+    <canvas id="mainCanvas" width="160" height="144">No Canvas Support</canvas>
+  </div>
+  <div id="controller">
+    <div id="controller_dpad">
+      <div id="controller_left"></div>
+      <div id="controller_right"></div>
+      <div id="controller_up"></div>
+      <div id="controller_down"></div>
+    </div>
+    <div id="controller_select" class="capsuleBtn">Select</div>
+    <div id="controller_start" class="capsuleBtn">Start</div>
+    <div id="controller_b" class="roundBtn">B</div>
+    <div id="controller_a" class="roundBtn">A</div>
+  </div>
+  <script>
+    window.LOGO_DX_WASM_URL = {{ 'binjgb.wasm' | asset_url | json }};
+    window.LOGO_DX_DEFAULT_ROM_URL = {{ 'logo-dx.gbc' | asset_url | json }};
+  </script>
+  <script src="{{ 'binjgb.js' | asset_url }}"></script>
+  <script src="{{ 'logo-dx-emulator.js' | asset_url }}"></script>
+</body>
+</html>
